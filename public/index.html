@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Friend Compatibility Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--text:#1d1b2e;--mut:#6b6880;--acc:#5865f2;--bar:#e4e2f0;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#17161f;--card:#22212e;--text:#ecebf5;--mut:#9a98b0;--acc:#7983f5;--bar:#34324a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}.card{background:var(--card);border-radius:16px;padding:20px}
+h1{font-size:24px;margin:0 0 6px}p{color:var(--mut);margin:0 0 14px}
+button,a.btn{display:block;text-align:center;text-decoration:none;font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 16px;background:var(--acc);color:#fff;width:100%}
+button.opt{background:var(--bg);color:var(--text);border:1px solid var(--bar);margin-bottom:8px;text-align:left}
+button.opt.sel{background:var(--acc);color:#fff;border-color:var(--acc)}button.ghost{background:none;color:var(--mut);margin-top:6px}
+.prog{height:6px;background:var(--bar);border-radius:3px;margin-bottom:16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc)}
+.q{font-size:19px;margin:0 0 16px}.row{margin-bottom:14px}.row b{display:flex;justify-content:space-between;align-items:center}
+.row span.n{display:flex;align-items:center;gap:8px}.row img{width:28px;height:28px;border-radius:50%}
+.bar{height:10px;background:var(--bar);border-radius:5px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+</style></head><body><main id="app"></main>
+<script>
+const Q=[
+["How do you usually recharge after a long week?",["Hanging out in a big group","One-on-one time with a close friend","Quiet solo time at home","Doing an active hobby or sport"]],
+["What is your ideal weekend plan with friends?",["Hosting a dinner or party","Exploring a new café, market, or neighborhood","Watching movies or gaming indoors","A spontaneous road trip or hike"]],
+["How do you prefer to communicate day-to-day?",["Constant texting and memes","Long voice notes or phone calls","Occasional check-ins and long catch-ups","In-person hangouts only"]],
+["When a friend cancels plans last minute, how do you react?",["Totally fine, I'll pivot easily","A bit disappointed, especially if I planned around it","Relieved to have free time","Worried something is wrong with them"]],
+["How do you handle conflict in a friendship?",["Address it directly right away","Cool off first, then talk it through","Drop subtle hints and hope they notice","Avoid confrontation unless it's severe"]],
+["What role does humor play in your friendships?",["Sarcasm and roasting","Wholesome storytelling and puns","Dark or dry humor","Situational/observational jokes"]],
+["How punctually do you usually arrive to meet friends?",["Early or right on time","5–15 minutes late","Whenever I get there","Depends on how formal the plan is"]],
+["When a friend vents about a problem, what do you offer first?",["Practical solutions and action steps","Empathy and active listening","Distraction and humor","Honest reality checks"]],
+["How do you feel about group chats?",["Love them, active daily","Useful for logistics, quiet otherwise","Overwhelming, usually muted","Prefer separate threads per topic"]],
+["What is your spending style when out with friends?",["Budget-conscious and planner-focused","Happy to split evenly without counting","Generous, often treating others","Splurge on experiences, save elsewhere"]],
+["How important is it for friends to know your partner or family?",["Very important, they should overlap","Nice to have, occasional crossover","Prefer keeping circles separate","Only after a long time"]],
+["How do you make decisions about where to eat or go?",["Research and pick the best option","Narrow it down to two or three choices","Go with whatever everyone else wants","Pick somewhere familiar and reliable"]],
+["How do you show care during a friend's milestone?",["Thoughtful gift or surprise","Public shoutout or celebration post","Private, heartfelt message","Showing up physically to help"]],
+["What is your tolerance for gossip?",["Low, prefer not to hear it","Okay if it's harmless venting","Enjoy it with close inner-circle friends","Only interested in big drama"]],
+["How do you handle differing political or social views?",["Enjoy debating them openly","Agree to disagree and move on","Need core alignment on big issues","Avoid the topic completely"]],
+["What kind of travel companion are you?",["Detailed itinerary planner","Flexible navigator","Go-with-the-flow passenger","Comfort-first slow traveler"]],
+["How do you react when a friend succeeds big?",["Immediately celebrate and hype them up","Feel genuinely happy and ask for details","Feel a quiet pang of comparison, then cheer","Offer advice on next steps"]],
+["How much honesty do you want from a close friend?",["Brutal honesty, no sugarcoating","Kind honesty with tact","Gentle framing, protect feelings first","Only when I explicitly ask"]],
+["How do you handle secrets shared with you?",["Vault-level, never repeated","Share only with a partner","Discuss anonymously for advice","Context-dependent if safety is involved"]],
+["What is your energy level in social settings?",["High-energy and talkative","Warm and adaptable","Calm and observant","Reserved until comfortable"]],
+["How do you feel about spontaneous visits?",["Love them if I'm free","Okay with a quick heads-up text","Prefer scheduled plans only","Only from my absolute closest friends"]],
+["How do you stay in touch when living far apart?",["Scheduled video calls","Sporadic voice notes and photos","Shared games, shows, or playlists","Rare visits that feel like no time passed"]],
+["What annoys you most in a friendship?",["Flakiness and unreliability","One-sidedness and self-absorption","Judgment and unsolicited advice","Emotional unavailability"]],
+["How do you celebrate birthdays?",["Big group outing or party","Intimate dinner with favorites","Low-key or barely celebrate","Multi-day trip or activity"]],
+["How do you approach shared hobbies?",["Want friends in my main hobbies","Happy to try each other's interests","Prefer separate hobbies, shared talks","Compete playfully in them"]],
+["What is your typical response time to messages?",["Within minutes","Same day","Within a few days","Whenever capacity allows"]],
+["How do you handle a friend's bad habits or toxic ex?",["Voice concern clearly","Support them while setting boundaries","Listen without judging","Distance myself if it drains me"]],
+["How comfortable are you with silence together?",["Very comfortable, no filler needed","Fine for short stretches","Prefer background noise or activity","Usually want to keep talking"]],
+["How do you view inside jokes and shared history?",["Essential glue of friendship","Fun bonus, still open to new things","Less important than present chemistry","Mostly for nostalgia"]],
+["What makes a friendship feel \"safe\" to you?",["Consistency and follow-through","Non-judgmental acceptance","Loyalty during hard times","Easy, low-pressure banter"]]];
+const app=document.getElementById("app");let A=[],user=null;
+const $=(h)=>{app.innerHTML=h};const L="ABCD";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:A})});
+async function init(){
+  const r=await fetch("/api/me");
+  if(r.status===401){$(`<div class="card"><h1>Friend compatibility test</h1><p>30 questions, then see your % match with everyone in the group. Log in so your progress is saved.</p><a class="btn" href="/api/login">Log in with Discord</a></div>`);return}
+  const d=await r.json();user=d.user;A=d.answers;
+  A.every(v=>v!==null)?results():ask(Math.max(0,A.findIndex(v=>v===null)));
+}
+function ask(i){
+  const [q,o]=Q[i];
+  $(`<div class="card"><div class="prog"><i style="width:${i/Q.length*100}%"></i></div><p>Question ${i+1} of ${Q.length}</p><div class="q">${esc(q)}</div>
+  ${o.map((t,k)=>`<button class="opt ${A[i]===k?"sel":""}" data-k="${k}">${L[k]}) ${esc(t)}</button>`).join("")}
+  ${i?'<button class="ghost" id="b">← Back</button>':""}</div>`);
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=async()=>{A[i]=+b.dataset.k;await save();i+1<Q.length?ask(i+1):results()});
+  const b=document.getElementById("b");if(b)b.onclick=()=>ask(i-1);
+}
+async function results(){
+  $(`<div class="card"><p>Loading…</p></div>`);
+  const d=await fetch("/api/results").then(r=>r.json());
+  const list=d.results||[];
+  $(`<div class="card"><h1>Your matches, ${esc(user.name)}</h1>${list.length?"":"<p>No one else has finished yet. Share the link and check back.</p>"}
+  ${list.map(o=>`<div class="row"><b><span class="n">${o.avatar?`<img src="${esc(o.avatar)}" alt="">`:""}${esc(o.name)}</span><span>${o.pct}%</span></b><div class="bar"><i style="width:${o.pct}%"></i></div></div>`).join("")}
+  <button id="r">Retake the test</button><a class="btn ghost" href="/api/logout">Log out</a></div>`);
+  document.getElementById("r").onclick=async()=>{A=Array(Q.length).fill(null);await save();ask(0)};
+}
+init();
+</script></body></html>
